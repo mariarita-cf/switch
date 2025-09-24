@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Calculadora </title>
+</head>
+
+<body>
+
+    <script>
+
+        let num1, num2, operacao;
+        num1 = parseInt(prompt("Digite um número:"));
+        num2 = parseInt(prompt("Digite outro número:"));
+        operacao = prompt("Digite um simbolo da operacao matematica equivalente : \n +. adicao \n -. subtracao \n + x. multiplicacao \n /. divisor");
+
+        switch (operacao) {
+            case "+":
+                alert("O resultado é " + (num1+num2));
+            break;
+            case "-":
+            alert(num1-num2);
+            break;
+            case "x":
+            alert(num1*num2);
+            break;
+            case "/":
+            alert(num1/num2);
+            break;
+            default: 
+            alert("Há algum erro de digitacao. Tente novamente!");
+        }
+
+    </script>
+
+
+</body>
+
+</html>
