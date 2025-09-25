@@ -1,16 +1,39 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Menu Restaurante</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Sistema de Menu de Restaurante</title>
 </head>
+
 <body>
-    
-    <script>
-       
 
+  <script>
 
-    </script>
+    let pedido = parseInt(prompt("Digite o código do prato (1 a 5):"));
+
+    switch (pedido) {
+      case 1:
+        alert("Pizza Margherita \nPreço: R$ 35,00 \nTempo: 20min \nDescrição: Pizza italiana com molho de tomate e manjericão.");
+        break;
+      case 2:
+        alert("Lasanha \nPreço: R$ 28,00 \nTempo: 25min \nDescrição: Lasanha de Berinjela.");
+        break;
+      case 3:
+        alert("Salada  Caesar \nPreço: R$ 22,00 \nTempo: 10min \nDescrição: Salada fresca com molho e frango grelhado.");
+        break;
+      case 4:
+        alert("Hambúrguer \nPreço: R$ 18,00 \nTempo: 15min \nDescrição: Hambúrguer de costela. Acompanha batata frita.");
+        break;
+      case 5:
+        alert("Sopa do dia \n Preço: R$ 15,00 \nTempo: 8min\n Descrição: Sopa especial com couve.");
+        break;
+      default:
+        alert("[ERRO] - Pedido inválido. Por favor, escolha um código entre (1 a 5).");
+    }
+
+  </script>
 </body>
+
 </html>

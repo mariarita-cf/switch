@@ -1,16 +1,72 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Notas Escolares</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Sistema de Verificação de Elegibilidade para Empréstimo</title>
 </head>
+
 <body>
-    
-    <script>
-      
-    </script>
+
+  <script>
+
+    let tipo = parseInt(prompt("Digite o tipo de cliente:\n1 - VIP\n2 - Regular\n3 - Novo\n4 - Especial"));
+    let renda = parseFloat(prompt("Digite a renda mensal do cliente:"));
+    let score = parseInt(prompt("Digite o score de crédito do cliente:"));
+    let resultado = "";
+    let justificativa = "";
+
+    if (score < 300 && tipo !== 1) {
+      resultado = "RECUSADO";
+      justificativa = "Voce não atende os critérios. Seu Score esta abaixo de 300.";
+    } else if (renda < 1000 && tipo !== 1) {
+      resultado = "RECUSADO";
+      justificativa = " Voce não atende os critérios. Sua renda é abaixo de R$ 1000 ";
+    } else {
+      switch (tipo) {
+        case 1:                          // Cliente VIP      aprovado em tudo, mesmo se a renda for inferior a 1000 e o score inferior a 300. Ele é um caso a parte           
+          resultado = "APROVADO";
+          justificativa = " Voce é oficialmente um cliente VIP. Parabens!!!";
+          break;
+        case 2:                                           
+          if (renda >= 2000 && score >= 600) {     // Cliente regular
+            resultado = "APROVADO";
+            justificativa = "Voce esta aprovado. Parabéns!!!";
+          } else {
+            resultado = "RECUSADO";
+            justificativa = "Voce não atende os critérios. É necessário ter uma renda ≥ R$ 2000 e score ≥ 600";
+          }
+          break;
+        case 3:                                            
+          if (renda >= 3000 && score >= 700) {   // Cliente NOVO
+            resultado = "APROVADO";
+            justificativa = "Voce esta aprovado. Parabéns!!!";
+          } else {
+            resultado = "RECUSADO";
+            justificativa = "Voce não atende os critérios. É necessário ter uma renda ≥ R$ 3000 e score ≥ 700";
+          }
+          break;
+        case 4:                                      
+             // Cliente especial 
+          // ainda nao econtrei o local para  "ANÁLISE NECESSÁRIA" -  resultado = "ANÁLISE NECESSÁRIA";
+          if (renda > 5000 || score > 800) {
+            justificativa = "Cliente Especial com análise prioritária.";
+          } else  {
+            justificativa = "Cliente Especial com análise comum.";
+           }
+
+          break;
+        default:
+          resultado = " [ERRO] - Tente novamente. O tipo de cliente é inválido.";
+          justificativa = "";
+      }
+    }
+
+    alert("Resultado: " + resultado + "\nJustificativa: " + justificativa);
+
+
+  </script>
 </body>
+
 </html>
-
-
